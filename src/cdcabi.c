@@ -86,9 +86,39 @@ int cdc_t5_matvec_i8(const int8_t *x,const uint8_t *w,size_t len,size_t rows,siz
 }
 
 uint32_t cdc_get_interface_version(void){return UINT32_C(0x00000200);}
-uint64_t cdc_get_capabilities(void){return CDC_CAP_B27|CDC_CAP_CRT108|CDC_CAP_T5|CDC_CAP_DOT_I8|CDC_CAP_PACKED_MATVEC|CDC_CAP_DISCOVERY;}
+uint64_t cdc_get_capabilities(void){return CDC_CAP_B27|CDC_CAP_CRT108|CDC_CAP_T5|CDC_CAP_DOT_I8|CDC_CAP_PACKED_MATVEC|CDC_CAP_DISCOVERY|CDC_CAP_TENSOR_LAYOUT;}
 int cdc_is_compatible(uint32_t minimum,uint64_t required){
     uint32_t v=cdc_get_interface_version();
     return (minimum>>16)==(v>>16)&&minimum<=v&&(required&~cdc_get_capabilities())==0;
 }
 const char *cdc_get_backend(void){return "scalar-c99";}
+
+int cdc_tensor_nbytes(uint32_t dtype,const uint64_t *shape,uint32_t rank,uint64_t *out){
+    if(!shape||!out||rank<1||rank>8)return CDC_INVALID;
+    if(dtype<CDC_DTYPE_I8||dtype>CDC_DTYPE_T5)return CDC_RANGE;
+    uint64_t n=1;
+    for(uint32_t i=0;i<rank;i++){
+        uint64_t d=shape[i];
+        if(!d)return CDC_RANGE;
+        if(dtype==CDC_DTYPE_T5&&i==rank-1)d=d/5+(d%5!=0);
+        if(n>UINT64_MAX/d)return CDC_RANGE;
+        n*=d;
+    }
+    if(dtype==CDC_DTYPE_I32||dtype==CDC_DTYPE_F32){
+        if(n>UINT64_MAX/4)return CDC_RANGE;
+        n*=4;
+    }
+    *out=n;return CDC_OK;
+}
+int cdc_tensor_validate(uint32_t dtype,const uint64_t *shape,uint32_t rank,const uint8_t *data,size_t len){
+    uint64_t n=0;int s=cdc_tensor_nbytes(dtype,shape,rank,&n);
+    if(s)return s;
+    if(!data)return CDC_INVALID;
+    if(n>SIZE_MAX||(size_t)n!=len)return CDC_CAPACITY;
+    if(dtype==CDC_DTYPE_T5){
+        if(shape[rank-1]>SIZE_MAX)return CDC_RANGE;
+        size_t cols=(size_t)shape[rank-1],stride=cdc_t5_size(cols);
+        for(size_t i=0;i<len;i+=stride)if(!packed_valid(data+i,cols))return CDC_RANGE;
+    }
+    return CDC_OK;
+}

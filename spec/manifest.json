@@ -22,7 +22,9 @@
     "rust_go_dot_binding",
     "onnx_projection",
     "gguf_header",
-    "local_rest_mcp"
+    "local_rest_mcp",
+    "checked_tensor_layout",
+    "structured_source_spans"
   ],
   "planned": [
     "syllable_registry",

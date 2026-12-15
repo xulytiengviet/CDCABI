@@ -25,10 +25,15 @@ int cdc_t5_matvec_i8(const int8_t *x,const uint8_t *w,size_t len,size_t rows,siz
 #define CDC_CAP_DOT_I8 UINT64_C(8)
 #define CDC_CAP_PACKED_MATVEC UINT64_C(16)
 #define CDC_CAP_DISCOVERY UINT64_C(32)
+#define CDC_CAP_TENSOR_LAYOUT UINT64_C(64)
 uint32_t cdc_get_interface_version(void);
 uint64_t cdc_get_capabilities(void);
 int cdc_is_compatible(uint32_t minimum,uint64_t required);
 const char *cdc_get_backend(void);
+/* Contiguous row-major layout; rank 1..8; positive extents; no native struct on wire. */
+enum {CDC_DTYPE_I8=1, CDC_DTYPE_I32=2, CDC_DTYPE_F32=3, CDC_DTYPE_T5=4};
+int cdc_tensor_nbytes(uint32_t dtype,const uint64_t *shape,uint32_t rank,uint64_t *out);
+int cdc_tensor_validate(uint32_t dtype,const uint64_t *shape,uint32_t rank,const uint8_t *data,size_t len);
 #ifdef __cplusplus
 }
 #endif

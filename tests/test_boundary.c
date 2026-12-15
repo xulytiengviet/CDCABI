@@ -14,5 +14,16 @@ int main(void){
  CHECK(cdc_t5_pack(w,0,&p,0)==0&&p==243);
  CHECK(cdc_trit_dot_i8(x,w,0,&y)==0&&y==0);
  CHECK(cdc_trit_dot_i8(NULL,w,1,&y)==CDC_INVALID&&y==0);
+ uint64_t shape[]={2,6},bytes=99;
+ uint8_t t5[]={196,0,196,0};
+ CHECK(cdc_get_capabilities()&CDC_CAP_TENSOR_LAYOUT);
+ CHECK(cdc_tensor_nbytes(CDC_DTYPE_T5,shape,2,&bytes)==0&&bytes==4);
+ CHECK(cdc_tensor_validate(CDC_DTYPE_T5,shape,2,t5,4)==0);
+ t5[3]=1;CHECK(cdc_tensor_validate(CDC_DTYPE_T5,shape,2,t5,4)==CDC_RANGE);
+ CHECK(cdc_tensor_validate(CDC_DTYPE_I8,shape,2,t5,4)==CDC_CAPACITY);
+ CHECK(cdc_tensor_nbytes(CDC_DTYPE_F32,shape,2,&bytes)==0&&bytes==48);
+ uint64_t bad[]={UINT64_MAX,2};CHECK(cdc_tensor_nbytes(CDC_DTYPE_I8,bad,2,&bytes)==CDC_RANGE&&bytes==48);
+ CHECK(cdc_tensor_nbytes(CDC_DTYPE_F32,bad,1,&bytes)==CDC_RANGE&&bytes==48);
+ CHECK(cdc_tensor_nbytes(CDC_DTYPE_T5,bad,0,&bytes)==CDC_INVALID&&bytes==48);
  return 0;
 }

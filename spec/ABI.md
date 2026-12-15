@@ -18,3 +18,5 @@ cdc_t5_dot_i8 and cdc_t5_matvec_i8 consume canonical CDC-T5 directly. Row stride
 
 ## Discovery extension (0.3 SDK candidate)
 The legacy version function remains unchanged. The interface version 0x00000200 identifies the additive function set. Capability bits are stable within this candidate line; compatibility requires equal major, sufficient minor/patch, and required mask subset. Backend string is static immutable storage; no free. C and C++ SDK use C99 scalar reference. ABI 1.0 is not frozen. Cross-compiler binary compatibility and long-term symbol compatibility must be audited before LTS.
+
+Tensor layout extension: CDC_CAP_TENSOR_LAYOUT=64. dtype numeric IDs I8=1, I32=2, F32=3, T5=4. rank uint32 1..8; extents uint64 positive. All products checked; byte count uint64 output, unchanged on error. cdc_tensor_validate rejects wrong length, invalid T5 bytes and noncanonical padding per last-axis row. Dense content not validated beyond length. No struct serialization, caller owns memory.

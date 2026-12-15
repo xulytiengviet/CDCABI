@@ -108,7 +108,7 @@ jobs:
           name: npm-local-tarball
           path: dist/*.tgz
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -178,9 +178,19 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install . -r services/requirements-smoke.txt
       - run: python -m sdk_tests.services
+  language_ir:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          curl -fLsS https://raw.githubusercontent.com/xulytiengviet/CVNSS4.0/622ef8808f172f91d38c30ea595000c26906188a/assets/cvnss-converter.js -o oracle.js
+          node sdk_tests/structured.cjs oracle.js
   audit:
     if: always()
-    needs: [native, sanitize, abi_compat, docs, python, npm_wasm, browser, esp, dotnet, rust_go, interop, services]
+    needs: [native, sanitize, abi_compat, docs, python, npm_wasm, browser, esp, dotnet, rust_go, interop, services, language_ir]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

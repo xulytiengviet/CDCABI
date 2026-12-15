@@ -299,5 +299,12 @@
         "description": "rights and independent review"
       }
     ]
-  }
+  },
+  "global_mandatory": [
+    "language_ir",
+    "rights_review",
+    "supply_chain_verified",
+    "independent_nlp_benchmark",
+    "abi_freeze_review"
+  ]
 }
