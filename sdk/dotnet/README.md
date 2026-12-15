@@ -1,0 +1,1 @@
+Build and pack only after generating native Windows x64 DLL: dotnet pack -c Release -p:NativePath=ABSOLUTE_DLL. Local NuGet smoke uses .NET 8 Windows x64. Other RIDs and WinForms UI not certified. No publication or license grant.

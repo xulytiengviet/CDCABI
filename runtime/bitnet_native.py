@@ -14,7 +14,7 @@ def main():
         if f.read(4)!=b'GGUF':raise ValueError('expected GGUF')
     model_hash=sha(model);exe_hash=sha(exe)
     t=time.perf_counter()
-    r=subprocess.run([str(exe),'-m',str(model),'-n',str(a.tokens),'-t',str(a.threads),'-p',a.prompt,'-ngl','0','-c',str(a.context),'--temp','0'],cwd=exe.parent,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=600,check=True)
+    r=subprocess.run([str(exe),'-m',str(model),'-n',str(a.tokens),'-t',str(a.threads),'-p',a.prompt,'-ngl','0','-c',str(a.context),'--temp','0','--no-conversation','--no-display-prompt','--no-warmup'],cwd=exe.parent,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=180,check=True)
     out={'backend':'external BitNet native CLI (Unicode baseline)','exe_sha256':exe_hash,'gguf_sha256':model_hash,'wall_ms':(time.perf_counter()-t)*1000,'stdout':r.stdout.decode('utf8',errors='replace'),'stderr':r.stderr.decode('utf8',errors='replace')}
     s=json.dumps(out,ensure_ascii=False,indent=2);print(s)
     if a.output:Path(a.output).write_text(s+'\n',encoding='utf8')

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><PackageId>CDCABI.NET</PackageId><Version>0.3.0-rc.1</Version><Authors>Long Ngo</Authors><Description>CDCABI candidate native bindings, Windows x64</Description><Nullable>enable</Nullable><PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance></PropertyGroup>
+  <ItemGroup Condition="'$(NativePath)' != ''"><None Include="$(NativePath)" Pack="true" PackagePath="runtimes/win-x64/native/cdcabi_shared.dll" /></ItemGroup>
+  <Target Name="RequireNative" BeforeTargets="Pack"><Error Condition="!Exists('$(NativePath)')" Text="NativePath must reference built Windows x64 DLL"/></Target>
+</Project>
