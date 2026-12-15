@@ -14,3 +14,7 @@ for file,version in (("setup.py",vs["python"]),("packages/python/cdcabi/__init__
     assert version in Path(file).read_text(),file
 assert Path("docs/AUDIT-STATUS.md").is_file()
 print("Version namespace synchronization PASS")
+
+import runpy
+runpy.run_path('audit/check_contract.py',run_name='__main__')
+assert Path('governance/LTS-SIGNOFF.md').is_file()

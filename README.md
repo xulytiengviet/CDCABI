@@ -33,3 +33,6 @@ See [SDK guide](docs/SDK.md), [audit rubric](audit/rubric.json), [LTS policy pro
 [ABI freeze](spec/ABI-FREEZE.md) · [Numerical SDK parity](docs/ABI-SDK-PARITY.md) · [External corpus benchmark](docs/CORPUS-BENCHMARK.md) · [Release evidence](governance/RELEASE-EVIDENCE.md). All mandatory 90/100 gates remain. RC2 is not LTS.
 
 [Dated audit evidence and corpus results](docs/AUDIT-STATUS.md). RC3 fixes browser fixture routing, synchronizes package metadata and documentation, and runs supply-chain verification on main. No stable release or registry publication.
+
+## LTS freeze and acceptance dossier
+[ABI contract](spec/abi-contract.json) · [Independent review and rights signoff](governance/LTS-SIGNOFF.md) · [Physical ESP evidence](docs/ESP-HARDWARE.md). Candidate technical tests do not grant independent approval.
