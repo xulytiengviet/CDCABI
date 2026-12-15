@@ -1,0 +1,56 @@
+name: CDC upstream BitNet smoke
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/bitnet.yml'
+permissions:
+  contents: read
+jobs:
+  native-bitnet:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      CMAKE_BUILD_PARALLEL_LEVEL: '2'
+      BITNET_COMMIT: 0b341e582afbf9e1011f24744b554c96a3477eb5
+      MODEL_REV: 29f884c2aefd035cd498fa0750b7781e6f269032
+      MODEL_SHA: 4221b252fdd5fd25e15847adfeb5ee88886506ba50b8a34548374492884c2162
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare pinned upstream
+        run: |
+          git clone --no-checkout https://github.com/microsoft/BitNet.git "$RUNNER_TEMP/BitNet"
+          cd "$RUNNER_TEMP/BitNet"
+          git checkout --detach "$BITNET_COMMIT"
+          git submodule update --init --recursive
+          git rev-parse HEAD
+          clang --version
+          cmake --version
+      - name: Download verified official model
+        run: |
+          mkdir -p "$RUNNER_TEMP/BitNet/models/BitNet-b1.58-2B-4T"
+          m="$RUNNER_TEMP/BitNet/models/BitNet-b1.58-2B-4T/ggml-model-i2_s.gguf"
+          curl --fail --location --retry 3 --max-time 900 "https://huggingface.co/microsoft/bitnet-b1.58-2B-4T-gguf/resolve/$MODEL_REV/ggml-model-i2_s.gguf" -o "$m"
+          echo "$MODEL_SHA  $m" | sha256sum -c -
+      - name: Build actual Microsoft bitnet.cpp
+        run: |
+          cd "$RUNNER_TEMP/BitNet"
+          python setup_env.py -md models/BitNet-b1.58-2B-4T -q i2_s || { tail -n 100 logs/*.log; exit 1; }
+      - name: Real native inference (Unicode baseline)
+        run: |
+          python runtime/bitnet_native.py --exe "$RUNNER_TEMP/BitNet/build/bin/llama-cli" --model "$RUNNER_TEMP/BitNet/models/BitNet-b1.58-2B-4T/ggml-model-i2_s.gguf" --prompt "Việt Nam ở khu vực nào?" --tokens 16 --threads 2 --context 512 --output bitnet.json
+          python -c "import json; r=json.load(open('bitnet.json',encoding='utf-8')); assert r['stdout'].strip(), 'empty output'"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: native-bitnet-smoke
+          path: bitnet.json
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: native-bitnet-build-logs
+          path: ${{ runner.temp }}/BitNet/logs/
+          if-no-files-found: ignore
