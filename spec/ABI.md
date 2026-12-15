@@ -12,3 +12,6 @@ Signed activations int8 -128..127 and trits -1..1. Sum exact in int32; n<=167772
 
 ## Interop
 C statuses CDC_OK=0, CDC_INVALID=-1, CDC_CAPACITY=-2, CDC_RANGE=-3. cdc_abi_version returns 0x00000100 (major/minor/patch encoded 16/8/0 bits).
+
+## Additive packed kernels (reference 0.2)
+cdc_t5_dot_i8 and cdc_t5_matvec_i8 consume canonical CDC-T5 directly. Row stride ceil(cols/5); len exactly rows*stride; positive rows/cols for matvec. out_cap in int32 elements. Validate all rows before output. ABI version query remains 0.1 for original compatible contract; package version 0.2 identifies extension. No SIMD or upstream GGUF compatibility claim.

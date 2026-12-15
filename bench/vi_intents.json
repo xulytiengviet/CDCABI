@@ -1,0 +1,198 @@
+{
+  "train": [
+    [
+      "map",
+      "mở bản đồ thành phố"
+    ],
+    [
+      "map",
+      "tìm đường đến trường"
+    ],
+    [
+      "map",
+      "chỉ đường về nhà"
+    ],
+    [
+      "map",
+      "hiển thị vị trí hiện tại"
+    ],
+    [
+      "map",
+      "tìm địa điểm gần đây"
+    ],
+    [
+      "map",
+      "xem bản đồ Việt Nam"
+    ],
+    [
+      "map",
+      "định vị khu vực này"
+    ],
+    [
+      "map",
+      "vẽ tuyến đường đi"
+    ],
+    [
+      "light",
+      "bật đèn phòng khách"
+    ],
+    [
+      "light",
+      "tắt đèn phòng ngủ"
+    ],
+    [
+      "light",
+      "mở đèn ngoài sân"
+    ],
+    [
+      "light",
+      "giảm độ sáng đèn"
+    ],
+    [
+      "light",
+      "tăng độ sáng trong phòng"
+    ],
+    [
+      "light",
+      "bật tất cả bóng đèn"
+    ],
+    [
+      "light",
+      "đổi màu ánh sáng"
+    ],
+    [
+      "light",
+      "tắt ánh sáng hành lang"
+    ],
+    [
+      "robot",
+      "robot tiến về phía trước"
+    ],
+    [
+      "robot",
+      "quay trái một vòng"
+    ],
+    [
+      "robot",
+      "lùi lại hai bước"
+    ],
+    [
+      "robot",
+      "dừng động cơ ngay"
+    ],
+    [
+      "robot",
+      "quay phải từ từ"
+    ],
+    [
+      "robot",
+      "di chuyển robot sang trái"
+    ],
+    [
+      "robot",
+      "cho xe chạy thẳng"
+    ],
+    [
+      "robot",
+      "dừng xe tự hành"
+    ],
+    [
+      "weather",
+      "hôm nay trời có mưa không"
+    ],
+    [
+      "weather",
+      "dự báo thời tiết ngày mai"
+    ],
+    [
+      "weather",
+      "nhiệt độ hiện tại bao nhiêu"
+    ],
+    [
+      "weather",
+      "trời có nắng không"
+    ],
+    [
+      "weather",
+      "xem độ ẩm không khí"
+    ],
+    [
+      "weather",
+      "dự báo mưa lớn"
+    ],
+    [
+      "weather",
+      "thời tiết ở miền nam"
+    ],
+    [
+      "weather",
+      "gió hôm nay mạnh không"
+    ]
+  ],
+  "test": [
+    [
+      "map",
+      "tìm vị trí bến xe"
+    ],
+    [
+      "map",
+      "chỉ tôi đường đến bệnh viện"
+    ],
+    [
+      "map",
+      "xem bản đồ khu vực"
+    ],
+    [
+      "map",
+      "định vị địa điểm mới"
+    ],
+    [
+      "light",
+      "hãy tắt bóng đèn"
+    ],
+    [
+      "light",
+      "bật ánh sáng trong bếp"
+    ],
+    [
+      "light",
+      "đèn phòng này sáng quá"
+    ],
+    [
+      "light",
+      "giảm sáng bóng đèn"
+    ],
+    [
+      "robot",
+      "quay robot sang phải"
+    ],
+    [
+      "robot",
+      "cho xe tiến lên"
+    ],
+    [
+      "robot",
+      "lùi xe về sau"
+    ],
+    [
+      "robot",
+      "hãy dừng động cơ"
+    ],
+    [
+      "weather",
+      "ngày mai có mưa lớn không"
+    ],
+    [
+      "weather",
+      "xem dự báo nhiệt độ"
+    ],
+    [
+      "weather",
+      "trời hôm nay nhiều gió"
+    ],
+    [
+      "weather",
+      "độ ẩm thời tiết thế nào"
+    ]
+  ]
+}

@@ -1,5 +1,5 @@
 # CDCABI — CVNSS4.0 DeepTech Core ABI
-**Long Ngo** · CDC-1.0 draft / reference 0.1.0 · 2026-12-15
+**Long Ngo** · CDC-1.0 draft / reference 0.2.0 · 2026-12-15
 
 Chuẩn kỹ thuật dự án cho biểu diễn tiếng Việt, Base27, số học tam phân và giao diện mô hình có thể thay thế. Không phải tiêu chuẩn ISO, không phải ISA phần cứng, không phải mô hình đã huấn luyện.
 
@@ -20,4 +20,8 @@ Node 22: `node adapters/cvnss.cjs /path/to/authorized/converter.js "Việt Nam �
 Adapter kiểm tra SHA-256 và selfTest; không tải hoặc nhúng mã bên thứ ba. Python 3.10+ và C99, không dependency runtime.
 
 ## Phạm vi
-C/Python reference: B27, CRT108, T5 packing, signed INT8 dot with ternary weights; Python structured embedding, causal local attention, delta recurrence, RMSNorm, gated FFN và factorized decoder primitives. Chưa có kernel SIMD, mô hình, tokenizer âm tiết sản xuất, JEPA huấn luyện, backend native BitNet, tích hợp TritCore binary, WASM/MCU nghiệm thu. Không công bố tốc độ/độ chính xác khi chưa đo.
+C/Python reference: B27, CRT108, T5 packing, signed INT8 dot with ternary weights; Python structured embedding, causal local attention, delta recurrence, RMSNorm, gated FFN và factorized decoder primitives. Chưa có kernel SIMD, LLM checkpoint, tokenizer âm tiết sản xuất, JEPA huấn luyện, native BitNet weight conversion hay tích hợp TritCore binary. Không công bố tốc độ/độ chính xác khi chưa đo.
+
+## 0.2.0 — target and benchmark profiles
+[Deployment spec](spec/DEPLOYMENT.md) · [CI](../../actions/workflows/targets.yml)
+Packed T5 native matvec, authored Vietnamese intent classifier benchmark, external BitNet native CLI adapter, Emscripten WASM and ESP-IDF ESP32-S3 build target. CI evidence and device tests are separate. Previous v0.1 Windows/Linux/macOS run [PASS](https://github.com/xulytiengviet/CDCABI/actions/runs/49486325189). No physical MCU test or upstream BitNet model execution claimed.

@@ -1,25 +1,30 @@
 {
   "schema": "cdc-manifest/0.1",
   "architecture": "CDC-1.0-draft",
-  "reference": "0.1.0",
+  "reference": "0.2.0",
   "implemented": [
     "b27",
     "crt108",
     "t5",
     "dot_i8",
+    "packed_t5_matvec_i8",
     "source_retaining_oracle_adapter",
-    "python_neural_primitives"
+    "python_neural_primitives",
+    "authored_vi_intent_benchmark",
+    "external_bitnet_cli_adapter",
+    "wasm_build_target",
+    "esp32s3_build_target"
   ],
   "planned": [
     "syllable_registry",
     "sparse_recovery",
     "simd",
-    "native_bitnet",
+    "native_bitnet_weight_integration",
     "production_mixers",
     "jepa_training",
     "structured_decoder_runtime",
-    "wasm",
-    "esp32"
+    "physical_esp32_validation",
+    "external_corpus_benchmark"
   ],
   "oracle": {
     "version": "5.0.0-audit-safe",

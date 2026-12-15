@@ -15,6 +15,9 @@ size_t cdc_t5_size(size_t n);
 int cdc_t5_pack(const int8_t *trits,size_t n,uint8_t *out,size_t cap);
 int cdc_t5_unpack(const uint8_t *bytes,size_t len,int8_t *out,size_t n);
 int cdc_trit_dot_i8(const int8_t *x,const int8_t *w,size_t n,int32_t *out);
+/* Row-major T5, stride = ceil(cols/5). Exact INT32 accumulation. */
+int cdc_t5_dot_i8(const int8_t *x,const uint8_t *w,size_t len,size_t n,int32_t *out);
+int cdc_t5_matvec_i8(const int8_t *x,const uint8_t *w,size_t len,size_t rows,size_t cols,int32_t *out,size_t out_cap);
 #ifdef __cplusplus
 }
 #endif

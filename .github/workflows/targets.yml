@@ -1,0 +1,58 @@
+name: CDC target conformance
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        arch: [Win32, x64]
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -A ${{ matrix.arch }}
+      - run: cmake --build build --config Release
+      - run: ctest --test-dir build -C Release --output-on-failure
+  vietnamese:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build && ctest --test-dir build --output-on-failure
+      - name: Fetch pinned public converter for CI only
+        run: |
+          curl -fLsS https://raw.githubusercontent.com/xulytiengviet/CVNSS4.0/622ef8808f172f91d38c30ea595000c26906188a/assets/cvnss-converter.js -o "$RUNNER_TEMP/oracle.js"
+          echo "8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708  $RUNNER_TEMP/oracle.js" | sha256sum -c -
+      - run: python -m bench.vi_bench --oracle "$RUNNER_TEMP/oracle.js" --native build/libcdcabi_shared.so --output benchmark.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vietnamese-intent-benchmark
+          path: benchmark.json
+  wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y emscripten
+      - run: bash runtime/wasm/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cdcabi-wasm
+          path: build/wasm/cdcabi.js
+  esp32s3:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --rm -v "$PWD:/project" -w /project/runtime/esp32 espressif/idf:v5.4.2 bash -c "idf.py set-target esp32s3 && idf.py build"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cdcabi-esp32s3-build
+          path: |
+            runtime/esp32/build/cdcabi_esp32.bin
+            runtime/esp32/build/bootloader/bootloader.bin
+            runtime/esp32/build/partition_table/partition-table.bin
+            runtime/esp32/build/flasher_args.json

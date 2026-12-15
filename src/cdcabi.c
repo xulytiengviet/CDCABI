@@ -49,3 +49,38 @@ int cdc_trit_dot_i8(const int8_t *x,const int8_t *w,size_t n,int32_t *out){
     for(size_t i=0;i<n;i++){if(!valid(w[i]))return CDC_RANGE;if(w[i]==1)s+=x[i];else if(w[i]==-1)s-=x[i];}
     *out=s;return CDC_OK;
 }
+
+static int packed_valid(const uint8_t *w,size_t n){
+    size_t len=cdc_t5_size(n);
+    for(size_t i=0;i<len;i++)if(w[i]>242)return 0;
+    if(n%5){unsigned p=1;for(size_t k=n%5;k<5;k++)p*=3;if(w[len-1]%p)return 0;}
+    return 1;
+}
+static int32_t packed_dot(const int8_t *x,const uint8_t *w,size_t n){
+    int32_t s=0;size_t j=0;
+    for(size_t i=0;i<cdc_t5_size(n);i++){
+        unsigned v=w[i],p=81;
+        for(unsigned k=0;k<5&&j<n;k++,j++,p/=3){
+            unsigned d=v/p;v%=p;
+            if(d==2)s+=x[j];else if(d==0)s-=x[j];
+        }
+    }
+    return s;
+}
+int cdc_t5_dot_i8(const int8_t *x,const uint8_t *w,size_t len,size_t n,int32_t *out){
+    if(!x||!w||!out)return CDC_INVALID;
+    if(n>16777215u)return CDC_RANGE;
+    if(len!=cdc_t5_size(n))return CDC_CAPACITY;
+    if(!packed_valid(w,n))return CDC_RANGE;
+    *out=packed_dot(x,w,n);return CDC_OK;
+}
+int cdc_t5_matvec_i8(const int8_t *x,const uint8_t *w,size_t len,size_t rows,size_t cols,int32_t *out,size_t cap){
+    if(!x||!w||!out||!rows||!cols)return CDC_INVALID;
+    if(cols>16777215u)return CDC_RANGE;
+    size_t stride=cdc_t5_size(cols);
+    if(rows>SIZE_MAX/stride||rows>SIZE_MAX/sizeof(*out))return CDC_RANGE;
+    if(len!=rows*stride||cap<rows)return CDC_CAPACITY;
+    for(size_t i=0;i<rows;i++)if(!packed_valid(w+i*stride,cols))return CDC_RANGE;
+    for(size_t i=0;i<rows;i++)out[i]=packed_dot(x,w+i*stride,cols);
+    return CDC_OK;
+}
