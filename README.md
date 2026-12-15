@@ -1,5 +1,5 @@
 # CDCABI — CVNSS4.0 DeepTech Core ABI
-**Long Ngo** · CDC-1.0 draft / reference 0.3.0-rc.1 (LTS candidate) · 2026-12-15
+**Long Ngo** · CDC-1.0 draft / reference 0.3.0-rc.2 (LTS candidate) · 2026-12-15
 
 Chuẩn kỹ thuật dự án cho biểu diễn tiếng Việt, Base27, số học tam phân và giao diện mô hình có thể thay thế. Không phải tiêu chuẩn ISO, không phải ISA phần cứng, không phải mô hình đã huấn luyện.
 

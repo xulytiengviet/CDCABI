@@ -2,7 +2,7 @@
 import json, subprocess
 from pathlib import Path
 from . import _native
-__version__="0.3.0rc1"
+__version__="0.3.0rc2"
 ALPHABET="abcdefghijklmnopqrstuvwxyz "
 def _i8(values,lo=-128,hi=127):
     out=bytearray()
@@ -46,8 +46,11 @@ def crt_join(a,b):
 def matvec(x,w,rows):
     if type(rows) is not int or rows<=0:raise ValueError("rows")
     return _native.matvec(_i8(x),bytes(w),rows)
-def tensor_nbytes(dtype,shape):return _native.tensor(dtype,shape)
-def tensor_validate(dtype,shape,data):_native.tensor(dtype,shape,bytes(data));return True
+def tensor_nbytes(dtype,shape):
+    if type(dtype) is not int or dtype not in (1,2,3,4):raise ValueError('dtype')
+    return _native.tensor(dtype,shape)
+def tensor_validate(dtype,shape,data):
+    tensor_nbytes(dtype,shape);_native.tensor(dtype,shape,bytes(data));return True
 def compatible(minimum,required):
     if type(minimum) is not int or type(required) is not int or not 0<=minimum<2**32 or not 0<=required<2**64:raise ValueError("version/mask")
     v=version();return minimum>>16==v["interface"]>>16 and minimum<=v["interface"] and not required&~v["capabilities"]

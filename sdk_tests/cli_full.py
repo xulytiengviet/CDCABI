@@ -14,6 +14,7 @@ class CLI(unittest.TestCase):
       self.call("convert",a,b,"--to","cdc");self.assertTrue(self.call("validate",b)["valid"])
       self.assertEqual(self.call("inspect",b)["shape"],[2,2]);self.assertEqual(self.call("run",b,"2,-3"),[5,-3])
       self.call("convert",b,c,"--to","json");self.assertEqual(json.loads(a.read_text()),json.loads(c.read_text()))
+      g=Path(d)/"weights.gguf";self.call("convert",b,g,"--to","gguf");self.assertEqual(self.call("run",g,"2,-3"),[5,-3])
       self.call("convert",a,b,"--to","cdc",ok=False)
       x=json.loads(b.read_text());x["sha256"]="0"*64;b.write_text(json.dumps(x));self.call("validate",b,ok=False)
 if __name__=="__main__":unittest.main()

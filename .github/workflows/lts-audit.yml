@@ -167,8 +167,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install . onnx==1.18.0
-      - run: python -m sdk_tests.model_formats && python -m sdk_tests.model_roundtrip
+      - run: python -m pip install . onnx==1.18.0 gguf==0.19.0
+      - run: python -m sdk_tests.model_formats && python -m sdk_tests.model_roundtrip && python -m sdk_tests.gguf_projection
   services:
     runs-on: ubuntu-latest
     steps:

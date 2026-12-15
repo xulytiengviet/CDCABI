@@ -2,6 +2,8 @@ import argparse,json,time,random,statistics,sys
 from pathlib import Path
 from . import version,pack,unpack,dot,packed_dot,encode,decode,base27_encode,base27_decode
 from .model import read_json,create,validate,rows,run
+from . import gguf_projection
+def read_model(path):return gguf_projection.load(path) if Path(path).suffix.lower()=='.gguf' else read_json(path)
 def nums(s):return [] if not s else [int(v) for v in s.split(",")]
 def bench(n,reps):
     if not 1<=n<=65536 or not 1<=reps<=1000 or n*reps>5000000:raise ValueError("benchmark budget")
@@ -25,7 +27,7 @@ def main():
     for name in ("inspect","validate","run"):
         q=s.add_parser(name);q.add_argument("model")
         if name=="run":q.add_argument("x")
-    q=s.add_parser("convert");q.add_argument("source");q.add_argument("output");q.add_argument("--to",choices=("cdc","json"),required=True)
+    q=s.add_parser("convert");q.add_argument("source");q.add_argument("output");q.add_argument("--to",choices=("cdc","json","gguf"),required=True)
     a=p.parse_args()
     try:
         if a.command in ("doctor","version"):r=version()
@@ -37,11 +39,15 @@ def main():
         elif a.command=="bench":r=bench(a.n,a.reps)
         elif a.command=="audit":r=audit()
         elif a.command=="convert":
-            obj=read_json(a.source);result=create(obj) if a.to=="cdc" else rows(obj)
-            with Path(a.output).open("x",encoding="utf-8") as fd:json.dump(result,fd)
+            obj=read_model(a.source);model=create(obj) if isinstance(obj,list) else obj
+            validate(model)
+            if a.to=="gguf":gguf_projection.export(model,a.output)
+            else:
+                result=model if a.to=="cdc" else rows(model)
+                with Path(a.output).open("x",encoding="utf-8") as fd:json.dump(result,fd)
             r={"output":a.output,"scope":"CDC projection only"}
         else:
-            obj=read_json(a.model);b=validate(obj)
+            obj=read_model(a.model);b=validate(obj)
             r=run(obj,nums(a.x)) if a.command=="run" else {"valid":True,"schema":obj["schema"],"shape":obj["shape"],"packed_bytes":len(b),"sha256":obj["sha256"]}
         print(json.dumps(r,ensure_ascii=True))
         if a.command=="audit" and not r["pass"]:return 1
