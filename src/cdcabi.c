@@ -1,31 +1,31 @@
 #include "cdcabi.h"
 static int valid(int8_t t){return t>=-1 && t<=1;}
-uint32_t cdc_abi_version(void){return UINT32_C(0x00000100);}
-int cdc_b27_encode(uint8_t ch,int8_t out[3]){
+uint32_t CDC_CALL cdc_abi_version(void){return UINT32_C(0x00000100);}
+int CDC_CALL cdc_b27_encode(uint8_t ch,int8_t out[3]){
     int d;
     if(!out)return CDC_INVALID;
     if(ch>=97 && ch<=122)d=ch-97;else if(ch==32)d=26;else return CDC_RANGE;
     out[0]=(int8_t)(d/9-1);out[1]=(int8_t)((d%9)/3-1);out[2]=(int8_t)(d%3-1);
     return CDC_OK;
 }
-int cdc_b27_decode(const int8_t t[3],uint8_t *ch){
+int CDC_CALL cdc_b27_decode(const int8_t t[3],uint8_t *ch){
     if(!t||!ch)return CDC_INVALID;
     if(!valid(t[0])||!valid(t[1])||!valid(t[2]))return CDC_RANGE;
     int d=9*(t[0]+1)+3*(t[1]+1)+t[2]+1;
     *ch=(uint8_t)(d==26?32:97+d);return CDC_OK;
 }
-int cdc_crt_split(uint8_t x,uint8_t *a,uint8_t *b){
+int CDC_CALL cdc_crt_split(uint8_t x,uint8_t *a,uint8_t *b){
     if(!a||!b||a==b)return CDC_INVALID;
     if(x>=108)return CDC_RANGE;
     *a=x%4;*b=x%27;return CDC_OK;
 }
-int cdc_crt_join(uint8_t a,uint8_t b,uint8_t *x){
+int CDC_CALL cdc_crt_join(uint8_t a,uint8_t b,uint8_t *x){
     if(!x)return CDC_INVALID;
     if(a>=4||b>=27)return CDC_RANGE;
     *x=(uint8_t)((81*a+28*b)%108);return CDC_OK;
 }
-size_t cdc_t5_size(size_t n){return n/5+(n%5!=0);}
-int cdc_t5_pack(const int8_t *t,size_t n,uint8_t *out,size_t cap){
+size_t CDC_CALL cdc_t5_size(size_t n){return n/5+(n%5!=0);}
+int CDC_CALL cdc_t5_pack(const int8_t *t,size_t n,uint8_t *out,size_t cap){
     if(!t||!out)return CDC_INVALID;
     if(cap<cdc_t5_size(n))return CDC_CAPACITY;
     for(size_t i=0;i<n;i++)if(!valid(t[i]))return CDC_RANGE;
@@ -33,7 +33,7 @@ int cdc_t5_pack(const int8_t *t,size_t n,uint8_t *out,size_t cap){
     while(i<n){unsigned v=0;for(unsigned k=0;k<5;k++){v*=3;if(i<n)v+=(unsigned)(t[i++]+1);}out[j++]=(uint8_t)v;}
     return CDC_OK;
 }
-int cdc_t5_unpack(const uint8_t *b,size_t len,int8_t *out,size_t n){
+int CDC_CALL cdc_t5_unpack(const uint8_t *b,size_t len,int8_t *out,size_t n){
     if(!b||!out)return CDC_INVALID;
     if(len!=cdc_t5_size(n))return CDC_CAPACITY;
     for(size_t i=0;i<len;i++)if(b[i]>242)return CDC_RANGE;
@@ -42,7 +42,7 @@ int cdc_t5_unpack(const uint8_t *b,size_t len,int8_t *out,size_t n){
     for(size_t i=0;i<len;i++){unsigned v=b[i],p=81;for(unsigned k=0;k<5&&j<n;k++){out[j++]=(int8_t)((int)(v/p)-1);v%=p;p/=3;}}
     return CDC_OK;
 }
-int cdc_trit_dot_i8(const int8_t *x,const int8_t *w,size_t n,int32_t *out){
+int CDC_CALL cdc_trit_dot_i8(const int8_t *x,const int8_t *w,size_t n,int32_t *out){
     if(!x||!w||!out)return CDC_INVALID;
     if(n>16777215u)return CDC_RANGE;
     int32_t s=0;
@@ -67,14 +67,14 @@ static int32_t packed_dot(const int8_t *x,const uint8_t *w,size_t n){
     }
     return s;
 }
-int cdc_t5_dot_i8(const int8_t *x,const uint8_t *w,size_t len,size_t n,int32_t *out){
+int CDC_CALL cdc_t5_dot_i8(const int8_t *x,const uint8_t *w,size_t len,size_t n,int32_t *out){
     if(!x||!w||!out)return CDC_INVALID;
     if(n>16777215u)return CDC_RANGE;
     if(len!=cdc_t5_size(n))return CDC_CAPACITY;
     if(!packed_valid(w,n))return CDC_RANGE;
     *out=packed_dot(x,w,n);return CDC_OK;
 }
-int cdc_t5_matvec_i8(const int8_t *x,const uint8_t *w,size_t len,size_t rows,size_t cols,int32_t *out,size_t cap){
+int CDC_CALL cdc_t5_matvec_i8(const int8_t *x,const uint8_t *w,size_t len,size_t rows,size_t cols,int32_t *out,size_t cap){
     if(!x||!w||!out||!rows||!cols)return CDC_INVALID;
     if(cols>16777215u)return CDC_RANGE;
     size_t stride=cdc_t5_size(cols);
@@ -85,15 +85,15 @@ int cdc_t5_matvec_i8(const int8_t *x,const uint8_t *w,size_t len,size_t rows,siz
     return CDC_OK;
 }
 
-uint32_t cdc_get_interface_version(void){return UINT32_C(0x00000200);}
-uint64_t cdc_get_capabilities(void){return CDC_CAP_B27|CDC_CAP_CRT108|CDC_CAP_T5|CDC_CAP_DOT_I8|CDC_CAP_PACKED_MATVEC|CDC_CAP_DISCOVERY|CDC_CAP_TENSOR_LAYOUT;}
-int cdc_is_compatible(uint32_t minimum,uint64_t required){
+uint32_t CDC_CALL cdc_get_interface_version(void){return UINT32_C(0x00000200);}
+uint64_t CDC_CALL cdc_get_capabilities(void){return CDC_CAP_B27|CDC_CAP_CRT108|CDC_CAP_T5|CDC_CAP_DOT_I8|CDC_CAP_PACKED_MATVEC|CDC_CAP_DISCOVERY|CDC_CAP_TENSOR_LAYOUT;}
+int CDC_CALL cdc_is_compatible(uint32_t minimum,uint64_t required){
     uint32_t v=cdc_get_interface_version();
     return (minimum>>16)==(v>>16)&&minimum<=v&&(required&~cdc_get_capabilities())==0;
 }
-const char *cdc_get_backend(void){return "scalar-c99";}
+const char * CDC_CALL cdc_get_backend(void){return "scalar-c99";}
 
-int cdc_tensor_nbytes(uint32_t dtype,const uint64_t *shape,uint32_t rank,uint64_t *out){
+int CDC_CALL cdc_tensor_nbytes(uint32_t dtype,const uint64_t *shape,uint32_t rank,uint64_t *out){
     if(!shape||!out||rank<1||rank>8)return CDC_INVALID;
     if(dtype<CDC_DTYPE_I8||dtype>CDC_DTYPE_T5)return CDC_RANGE;
     uint64_t n=1;
@@ -110,7 +110,7 @@ int cdc_tensor_nbytes(uint32_t dtype,const uint64_t *shape,uint32_t rank,uint64_
     }
     *out=n;return CDC_OK;
 }
-int cdc_tensor_validate(uint32_t dtype,const uint64_t *shape,uint32_t rank,const uint8_t *data,size_t len){
+int CDC_CALL cdc_tensor_validate(uint32_t dtype,const uint64_t *shape,uint32_t rank,const uint8_t *data,size_t len){
     uint64_t n=0;int s=cdc_tensor_nbytes(dtype,shape,rank,&n);
     if(s)return s;
     if(!data)return CDC_INVALID;
