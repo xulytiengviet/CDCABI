@@ -167,8 +167,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install onnx==1.18.0
-      - run: python -m sdk_tests.model_formats
+      - run: python -m pip install . onnx==1.18.0 gguf==0.19.0
+      - run: python -m sdk_tests.model_formats && python -m sdk_tests.model_roundtrip && python -m sdk_tests.gguf_projection
   services:
     runs-on: ubuntu-latest
     steps:
@@ -188,9 +188,113 @@ jobs:
       - run: |
           curl -fLsS https://raw.githubusercontent.com/xulytiengviet/CVNSS4.0/622ef8808f172f91d38c30ea595000c26906188a/assets/cvnss-converter.js -o oracle.js
           node sdk_tests/structured.cjs oracle.js
+  cli_full:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install .
+      - run: python -m sdk_tests.cli_full
+  python_coverage:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+        python: ['3.10','3.12','3.14']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install .
+      - run: python -m sdk_tests.python_parity
+  wasm_coverage:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, chrome, msedge, firefox, webkit]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: sudo apt-get update && sudo apt-get install -y emscripten
+      - run: bash runtime/wasm/package.sh
+      - run: node sdk_tests/wasm_node.mjs
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node tests/test_browser.mjs
+        env:
+          CDC_BROWSER: ${{ matrix.browser }}
+  abi_symbols:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            platform: linux
+            lib: build/libcdcabi_shared.so
+          - os: macos-latest
+            platform: macos
+            lib: build/libcdcabi_shared.dylib
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build
+      - run: python3 audit/check_abi.py ${{ matrix.lib }} --platform ${{ matrix.platform }}
+  dotnet_extended:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            arch: Win32
+            rid: win-x86
+          - os: windows-11-arm
+            arch: ARM64
+            rid: win-arm64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: cmake -S . -B build -A ${{ matrix.arch }}
+      - run: cmake --build build --config Release
+      - shell: pwsh
+        run: |
+          $dll=(Resolve-Path build/Release/cdcabi_shared.dll).Path
+          dotnet pack sdk/dotnet/CDCABI.csproj -c Release "-p:NativePath=$dll" "-p:NativeRid=${{ matrix.rid }}" -o dist
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet publish examples/dotnet/Smoke.csproj -c Release -r ${{ matrix.rid }} --self-contained true -p:RestoreAdditionalProjectSources="$PWD/dist" -o smoke
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & ./smoke/Smoke.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+  corpus_external:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          curl -fLsS https://raw.githubusercontent.com/xulytiengviet/CVNSS4.0/622ef8808f172f91d38c30ea595000c26906188a/assets/cvnss-converter.js -o oracle.js
+          base=https://raw.githubusercontent.com/UniversalDependencies/UD_Vietnamese-VTB/fa7130860b65db9db342542c51dc57badd30fa9e
+          curl -fLsS "$base/vi_vtb-ud-train.conllu" -o train.conllu
+          curl -fLsS "$base/vi_vtb-ud-test.conllu" -o test.conllu
+          curl -fLsS https://raw.githubusercontent.com/xulytiengviet/Vcorplus/2ef9143d638cfe37521e3984d356a1a8cf7b27d9/data/v1/test/part-00000.jsonl.gz -o vcor.gz
+          python bench/corpus_bench.py --train train.conllu --test test.conllu --oracle oracle.js --vcor vcor.gz --vcor-sha 797d899de7722eca4fb5fe83d311f15c3d50d8da6e672130ed41c784694b5e17 --output corpus-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corpus-aggregate
+          path: corpus-report.json
   audit:
     if: always()
-    needs: [native, sanitize, abi_compat, docs, python, npm_wasm, browser, esp, dotnet, rust_go, interop, services, language_ir]
+    needs: [native, sanitize, abi_compat, docs, python, npm_wasm, browser, esp, dotnet, rust_go, interop, services, language_ir, cli_full, python_coverage, wasm_coverage, abi_symbols, dotnet_extended, corpus_external]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

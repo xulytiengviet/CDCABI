@@ -1,7 +1,7 @@
 {
   "schema": "cdc-manifest/0.1",
   "architecture": "CDC-1.0-draft",
-  "reference": "0.3.0-rc.1",
+  "reference": "0.3.0-rc.2",
   "release": "blocked-until-audit",
   "implemented": [
     "b27",
@@ -24,7 +24,13 @@
     "gguf_header",
     "local_rest_mcp",
     "checked_tensor_layout",
-    "structured_source_spans"
+    "structured_source_spans",
+    "projection_model_container",
+    "projection_gguf_v3",
+    "onnx_projection_roundtrip",
+    "expanded_numerical_sdk_bindings",
+    "bounded_local_services",
+    "corpus_benchmark_harness"
   ],
   "planned": [
     "syllable_registry",

@@ -1,0 +1,48 @@
+name: CDC candidate supply chain
+on:
+  workflow_dispatch:
+  push:
+    branches: ['release/1.0-rc2']
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build && ctest --test-dir build --output-on-failure
+          cmake --install build --prefix installed
+          python -m pip wheel . --no-deps -w installed/wheels
+          python -m pip install --no-index installed/wheels/*.whl
+          python -m pip inspect > installed/python-environment.json
+      - uses: anchore/sbom-action@v0
+        with:
+          path: installed
+          format: spdx-json
+          output-file: candidate.spdx.json
+          upload-artifact: false
+      - run: |
+          cp candidate.spdx.json installed/
+          tar -czf cdc-candidate.tar.gz -C installed .
+          sha256sum cdc-candidate.tar.gz > SHA256SUMS
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: cdc-candidate.tar.gz
+      - run: gh attestation verify cdc-candidate.tar.gz --repo "${{ github.repository }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-provenance
+          path: |
+            cdc-candidate.tar.gz
+            SHA256SUMS
+            candidate.spdx.json

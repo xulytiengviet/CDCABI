@@ -1,3 +1,2 @@
-Local REST: python -m services.rest. POST /dot with {"x":[2,-3],"w":[1,-1]}. No remote exposure, authentication, or TLS; do not expose port externally. MCP: install optional mcp SDK and run python -m services.mcp_server over stdio. Only dot/version; no filesystem or arbitrary executable tools. No production service SLA.
-
-CI smoke dependency constraints are in requirements-smoke.txt. They are compatibility constraints, not a production security attestation; review/update dependencies before LTS.
+# Local service RC2
+REST binds loopback only and requires CDC_API_TOKEN (>=32 chars); clients send Authorization: Bearer token. JSON request limit 64 KiB, vector limit 4096, timeout 5s, no filesystem/executable tools. /v1/{operation}, operations in operations.py. Local MCP stdio uses parent process access; cdc_compute dispatches same bounded operations. No public Internet deployment, TLS, remote auth, concurrent load or production SLA. Tests exercise actual HTTP and MCP; independent security review remains required.

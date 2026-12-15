@@ -1,0 +1,24 @@
+{
+  "schema": "cdc-abi-symbols/1",
+  "interface": 512,
+  "calling_convention": "cdecl on Windows; platform C ABI elsewhere",
+  "symbols": [
+    "cdc_abi_version",
+    "cdc_b27_encode",
+    "cdc_b27_decode",
+    "cdc_crt_split",
+    "cdc_crt_join",
+    "cdc_t5_size",
+    "cdc_t5_pack",
+    "cdc_t5_unpack",
+    "cdc_trit_dot_i8",
+    "cdc_t5_dot_i8",
+    "cdc_t5_matvec_i8",
+    "cdc_get_interface_version",
+    "cdc_get_capabilities",
+    "cdc_is_compatible",
+    "cdc_get_backend",
+    "cdc_tensor_nbytes",
+    "cdc_tensor_validate"
+  ]
+}

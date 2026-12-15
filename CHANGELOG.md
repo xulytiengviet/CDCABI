@@ -1,4 +1,10 @@
 # Changelog
+## RC2 (candidate, not LTS)
+- Expanded numerical wrappers for WASM, Python, .NET, Rust, Go; browser family and wheel tests.
+- Projection CLI and ONNX roundtrip; local authenticated REST and MCP.
+- Explicit C calling convention, symbol inventory, ESP UART measurements, UD/Vcorplus benchmark, candidate SBOM/provenance workflow.
+- No external signoff, physical tests, full model conversion or registry publishing claimed.
+
 ## 0.3.0-rc.1 — LTS candidate, NOT stable
 - Add CMake installed SDK, C++ wrapper, capability discovery with legacy ABI unchanged.
 - Python wheel and CLI, JS/TS package, WASM node/browser adapters.

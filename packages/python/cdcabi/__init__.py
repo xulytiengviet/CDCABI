@@ -2,7 +2,7 @@
 import json, subprocess
 from pathlib import Path
 from . import _native
-__version__="0.3.0rc1"
+__version__="0.3.0rc2"
 ALPHABET="abcdefghijklmnopqrstuvwxyz "
 def _i8(values,lo=-128,hi=127):
     out=bytearray()
@@ -36,3 +36,21 @@ def encode(source,oracle):
 def decode(ir,oracle):
     if not isinstance(ir,dict) or encode(ir.get("source"),oracle)!=ir: raise ValueError("IR mismatch")
     return ir["source"]
+
+def crt_split(x):
+    if type(x) is not int or not 0<=x<108: raise ValueError("CRT")
+    return _native.crt(x)
+def crt_join(a,b):
+    if type(a) is not int or type(b) is not int or not 0<=a<4 or not 0<=b<27:raise ValueError("CRT")
+    return _native.crt(a,b)
+def matvec(x,w,rows):
+    if type(rows) is not int or rows<=0:raise ValueError("rows")
+    return _native.matvec(_i8(x),bytes(w),rows)
+def tensor_nbytes(dtype,shape):
+    if type(dtype) is not int or dtype not in (1,2,3,4):raise ValueError('dtype')
+    return _native.tensor(dtype,shape)
+def tensor_validate(dtype,shape,data):
+    tensor_nbytes(dtype,shape);_native.tensor(dtype,shape,bytes(data));return True
+def compatible(minimum,required):
+    if type(minimum) is not int or type(required) is not int or not 0<=minimum<2**32 or not 0<=required<2**64:raise ValueError("version/mask")
+    v=version();return minimum>>16==v["interface"]>>16 and minimum<=v["interface"] and not required&~v["capabilities"]

@@ -6,7 +6,10 @@ def sha(p):
     with p.open('rb') as f:
         for b in iter(lambda:f.read(1<<20),b''):h.update(b)
     return h.hexdigest()
-def txt(b):return (b or b'').decode('utf8',errors='replace')
+def txt(b):
+    b=b or b''
+    if len(b)>65536:b=b[:32768]+b'\n[truncated middle]\n'+b[-32768:]
+    return b.decode('utf8',errors='replace')
 def main():
     p=argparse.ArgumentParser();p.add_argument('--exe',required=True);p.add_argument('--model',required=True);p.add_argument('--prompt',required=True);p.add_argument('--tokens',type=int,default=32);p.add_argument('--threads',type=int,default=2);p.add_argument('--context',type=int,default=2048);p.add_argument('--output');a=p.parse_args()
     exe=Path(a.exe).resolve();model=Path(a.model).resolve()
@@ -22,7 +25,7 @@ def main():
     except subprocess.TimeoutExpired as e:
         info.update(returncode=None,stdout=txt(e.stdout),stderr=txt(e.stderr),status='timeout')
     info['wall_ms']=(time.perf_counter()-t)*1000
-    s=json.dumps(info,ensure_ascii=True,indent=2);print(s)
+    s=json.dumps(info,ensure_ascii=True,indent=2);print(json.dumps({k:v for k,v in info.items() if k not in ('stdout','stderr')}));print(info['stderr'][-4096:])
     if a.output:Path(a.output).write_text(s+'\n',encoding='utf8')
     return 0 if info['status']=='success' else 1
 if __name__=='__main__':raise SystemExit(main())

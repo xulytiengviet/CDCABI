@@ -1,5 +1,5 @@
 # CDCABI — CVNSS4.0 DeepTech Core ABI
-**Long Ngo** · CDC-1.0 draft / reference 0.3.0-rc.1 (LTS candidate) · 2026-12-15
+**Long Ngo** · CDC-1.0 draft / reference 0.3.0-rc.2 (LTS candidate) · 2026-12-15
 
 Chuẩn kỹ thuật dự án cho biểu diễn tiếng Việt, Base27, số học tam phân và giao diện mô hình có thể thay thế. Không phải tiêu chuẩn ISO, không phải ISA phần cứng, không phải mô hình đã huấn luyện.
 
@@ -28,3 +28,6 @@ Packed T5 native matvec, authored Vietnamese intent classifier benchmark, extern
 
 ## 0.3.0 / 1.0 LTS candidate branch
 See [SDK guide](docs/SDK.md), [audit rubric](audit/rubric.json), [LTS policy proposal](governance/LTS.md), [tensor/IR](spec/TENSOR-IR.md). This branch builds local packages; it does not publish to registries or claim LTS. All ten tracks need >=90/100 and no mandatory failures. Scores are derived from job results; missing evidence is not PASS.
+
+## RC2 upgrade candidate
+[ABI freeze](spec/ABI-FREEZE.md) · [Numerical SDK parity](docs/ABI-SDK-PARITY.md) · [External corpus benchmark](docs/CORPUS-BENCHMARK.md) · [Release evidence](governance/RELEASE-EVIDENCE.md). All mandatory 90/100 gates remain. RC2 is not LTS.
