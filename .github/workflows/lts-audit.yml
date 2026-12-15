@@ -23,7 +23,7 @@ jobs:
       - run: cmake --build build --config Release
       - run: ctest --test-dir build -C Release --output-on-failure
       - run: cmake --install build --config Release --prefix installed
-      - run: cmake -S examples/cmake-consumer -B consumer ${{ matrix.arch }} -DCMAKE_PREFIX_PATH=${{ github.workspace }}/installed
+      - run: cmake -S examples/cmake-consumer -B consumer ${{ matrix.arch }} "-DCMAKE_PREFIX_PATH=${{ github.workspace }}/installed"
       - run: cmake --build consumer --config Release
       - run: ctest --test-dir consumer -C Release --output-on-failure
       - uses: actions/upload-artifact@v4
@@ -176,7 +176,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install . mcp==1.12.4
+      - run: python -m pip install . -r services/requirements-smoke.txt
       - run: python -m sdk_tests.services
   audit:
     if: always()
