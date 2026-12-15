@@ -1,10 +1,18 @@
-import {MAX_DOT} from "./index.mjs";
+const MAX=16777215;
+function ints(v,lo,hi){const a=Array.from(v);if(a.some(x=>!Number.isInteger(x)||x<lo||x>hi))throw new RangeError("integer range");return a;}
+function length(n){if(!Number.isSafeInteger(n)||n<0||n>MAX)throw new RangeError("length");return n;}
 export function bind(m){
- function alloc(n){const p=m._malloc(Math.max(n,1));if(!p)throw Error("WASM allocation");return p;}
- function run(x,w,packed){
-  const a=Array.from(x),b=Array.from(w);if(a.length>MAX_DOT||a.some(v=>!Number.isInteger(v)||v< -128||v>127)||b.some(v=>!Number.isInteger(v)||v<(packed?0:-1)||v>(packed?242:1))||b.length!==(packed?Math.ceil(a.length/5):a.length))throw new RangeError("shape/dtype");
-  const ps=[];const get=n=>{let p=alloc(n);ps.push(p);return p;};
-  try{let p=get(a.length),q=get(b.length),o=get(4);m.HEAP8.set(a,p);m.HEAPU8.set(b,q);let s=packed?m._cdc_t5_dot_i8(p,q,b.length,a.length,o):m._cdc_trit_dot_i8(p,q,a.length,o);if(s)throw new RangeError("CDC "+s);return m.HEAP32[o>>2];}finally{ps.forEach(p=>m._free(p));}
- }
- return Object.freeze({dot:(x,w)=>run(x,w,false),packedDot:(x,w)=>run(x,w,true),backend:"wasm"});
+ function scoped(fn){const ps=[];const get=n=>{const p=m._malloc(Math.max(n,1));if(!p)throw Error("WASM allocation");ps.push(p);return p;};try{return fn(get);}finally{ps.reverse().forEach(p=>m._free(p));}}
+ const check=s=>{if(s)throw new RangeError("CDC "+s);};
+ function input(get,a){const p=get(a.length);m.HEAPU8.set(a,p);return p;}
+ function dot(x,w,packed){const a=ints(x,-128,127),b=ints(w,packed?0:-1,packed?242:1);length(a.length);if(b.length!==(packed?Math.ceil(a.length/5):a.length))throw new RangeError("shape");return scoped(get=>{const p=input(get,a),q=input(get,b),o=get(4);check(packed?m._cdc_t5_dot_i8(p,q,b.length,a.length,o):m._cdc_trit_dot_i8(p,q,a.length,o));return m.HEAP32[o>>2];});}
+ function pack(t){const a=ints(t,-1,1);length(a.length);return scoped(get=>{const p=input(get,a),n=Math.ceil(a.length/5),o=get(n);check(m._cdc_t5_pack(p,a.length,o,n));return m.HEAPU8.slice(o,o+n);});}
+ function unpack(b,n){length(n);const a=ints(b,0,242);if(a.length!==Math.ceil(n/5))throw new RangeError("shape");return scoped(get=>{const p=input(get,a),o=get(n);check(m._cdc_t5_unpack(p,a.length,o,n));return m.HEAP8.slice(o,o+n);});}
+ function base27Encode(s){if(typeof s!=="string")throw new TypeError("text");length(s.length*3);return scoped(get=>{const p=get(3),a=new Int8Array(s.length*3);for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);if(c>127)throw new RangeError("symbol");check(m._cdc_b27_encode(c,p));a.set(m.HEAP8.subarray(p,p+3),3*i);}return a;});}
+ function base27Decode(t){const a=ints(t,-1,1);length(a.length);if(a.length%3)throw new RangeError("tryte");return scoped(get=>{const p=get(3),o=get(1),s=[];for(let i=0;i<a.length;i+=3){m.HEAP8.set(a.slice(i,i+3),p);check(m._cdc_b27_decode(p,o));s.push(String.fromCharCode(m.HEAPU8[o]));}return s.join("");});}
+ function crtSplit(x){ints([x],0,107);return scoped(get=>{const a=get(1),b=get(1);check(m._cdc_crt_split(x,a,b));return [m.HEAPU8[a],m.HEAPU8[b]];});}
+ function crtJoin(a,b){ints([a],0,3);ints([b],0,26);return scoped(get=>{const p=get(1);check(m._cdc_crt_join(a,b,p));return m.HEAPU8[p];});}
+ function matvec(x,w,rows){const a=ints(x,-128,127),b=ints(w,0,242);length(a.length);length(rows);if(!rows||!a.length||b.length!==rows*Math.ceil(a.length/5))throw new RangeError("shape");return scoped(get=>{const p=input(get,a),q=input(get,b),o=get(rows*4);check(m._cdc_t5_matvec_i8(p,q,b.length,rows,a.length,o,rows));return m.HEAP32.slice(o>>2,(o>>2)+rows);});}
+ function tensor(dtype,shape,data){ints([dtype],1,4);if(shape.length<1||shape.length>8||Array.from(shape).some(x=>!Number.isSafeInteger(x)||x<=0))throw new RangeError("shape");return scoped(get=>{const p=get(shape.length*8),o=get(8);let v=new DataView(m.HEAPU8.buffer);shape.forEach((x,i)=>v.setBigUint64(p+8*i,BigInt(x),true));check(m._cdc_tensor_nbytes(dtype,p,shape.length,o));const n=new DataView(m.HEAPU8.buffer).getBigUint64(o,true);if(data!==undefined){const a=ints(data,0,255);if(n!==BigInt(a.length))throw new RangeError("bytes");const q=input(get,a);check(m._cdc_tensor_validate(dtype,p,shape.length,q,a.length));}return n;});}
+ return Object.freeze({backend:"wasm",version:()=>({legacy:m._cdc_abi_version(),interface:m._cdc_get_interface_version(),capabilities:m._cdc_get_capabilities(),backend:"wasm"}),compatible:(v,c)=>{ints([v],0,4294967295);if(typeof c!=="bigint"||c<0n||c>18446744073709551615n)throw new RangeError("capabilities");return !!m._cdc_is_compatible(v,c);},base27Encode,base27Decode,crtSplit,crtJoin,pack,unpack,dot:(x,w)=>dot(x,w,false),packedDot:(x,w)=>dot(x,w,true),matvec,tensorNbytes:(d,s)=>tensor(d,s),tensorValidate:(d,s,b)=>{tensor(d,s,b);return true;}});
 }

@@ -1,0 +1,1 @@
+import {createCDC} from "../packages/npm/wasm-node.mjs";import {verify} from "./wasm_vectors.mjs";console.log(verify(await createCDC()));
