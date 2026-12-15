@@ -1,0 +1,28 @@
+{
+  "name": "@cdcabi/core",
+  "version": "0.3.0-rc.1",
+  "private": true,
+  "type": "module",
+  "description": "CDCABI candidate JS/TypeScript and WASM SDK",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs"
+    },
+    "./wasm": {
+      "types": "./wasm.d.ts",
+      "browser": "./wasm-browser.mjs",
+      "node": "./wasm-node.mjs",
+      "default": "./wasm-browser.mjs"
+    }
+  },
+  "files": [
+    "*.mjs",
+    "*.cjs",
+    "*.d.ts",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

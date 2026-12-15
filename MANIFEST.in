@@ -1,0 +1,5 @@
+include include/cdcabi.h
+include src/cdcabi.c
+include packages/python/native.c
+include packages/python/cdcabi/oracle.cjs
+include README.md THIRD_PARTY.md
