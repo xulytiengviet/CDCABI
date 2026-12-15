@@ -40,6 +40,11 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/BitNet"
           python setup_env.py -md models/BitNet-b1.58-2B-4T -q i2_s || { tail -n 100 logs/*.log; exit 1; }
+      - name: Independent upstream benchmark (not text inference)
+        run: |
+          cd "$RUNNER_TEMP/BitNet"
+          timeout 180 build/bin/llama-bench -m models/BitNet-b1.58-2B-4T/ggml-model-i2_s.gguf -p 8 -n 2 -r 1 -t 4 -ngl 0 > "$GITHUB_WORKSPACE/bitnet-bench.txt" 2>&1
+        continue-on-error: true
       - name: Real native inference (Unicode baseline)
         run: |
           python runtime/bitnet_native.py --exe "$RUNNER_TEMP/BitNet/build/bin/llama-cli" --model "$RUNNER_TEMP/BitNet/models/BitNet-b1.58-2B-4T/ggml-model-i2_s.gguf" --prompt "Việt Nam ở khu vực nào?" --tokens 8 --threads 4 --context 256 --output bitnet.json
@@ -48,7 +53,9 @@ jobs:
         if: always()
         with:
           name: native-bitnet-smoke
-          path: bitnet.json
+          path: |
+            bitnet.json
+            bitnet-bench.txt
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: failure()

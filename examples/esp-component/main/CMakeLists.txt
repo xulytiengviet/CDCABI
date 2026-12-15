@@ -1,1 +1,1 @@
-idf_component_register(SRCS "main.c" REQUIRES cdcabi)
+idf_component_register(SRCS "main.c" REQUIRES cdcabi esp_timer)
