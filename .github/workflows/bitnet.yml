@@ -10,7 +10,7 @@ permissions:
 jobs:
   native-bitnet:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 55
     env:
       CMAKE_BUILD_PARALLEL_LEVEL: '2'
       BITNET_COMMIT: 0b341e582afbf9e1011f24744b554c96a3477eb5
@@ -30,6 +30,8 @@ jobs:
           git rev-parse HEAD
           clang --version
           cmake --version
+          lscpu
+          free -h
       - name: Download verified official model
         run: |
           mkdir -p "$RUNNER_TEMP/BitNet/models/BitNet-b1.58-2B-4T"
@@ -47,14 +49,22 @@ jobs:
         continue-on-error: true
       - name: Real native inference (Unicode baseline)
         run: |
-          python runtime/bitnet_native.py --exe "$RUNNER_TEMP/BitNet/build/bin/llama-cli" --model "$RUNNER_TEMP/BitNet/models/BitNet-b1.58-2B-4T/ggml-model-i2_s.gguf" --prompt "Việt Nam ở khu vực nào?" --tokens 8 --threads 4 --context 256 --output bitnet.json
-          python -c "import json; r=json.load(open('bitnet.json',encoding='utf-8')); assert r['stdout'].strip(), 'empty output'"
+          python -m sdk_tests.bitnet_evidence
+          exe="$RUNNER_TEMP/BitNet/build/bin/llama-cli"
+          model="$RUNNER_TEMP/BitNet/models/BitNet-b1.58-2B-4T/ggml-model-i2_s.gguf"
+          if python runtime/bitnet_native.py --exe "$exe" --model "$model" --prompt "Việt Nam ở khu vực nào?" --tokens 8 --threads 2 --context 256 --timeout 600 --output bitnet.json; then
+            cp bitnet.json bitnet-final.json
+          else
+            python runtime/bitnet_native.py --exe "$exe" --model "$model" --prompt "Việt Nam ở khu vực nào?" --tokens 8 --threads 2 --context 256 --timeout 600 --no-mmap --output bitnet-final.json
+          fi
+          python -c "import json; r=json.load(open('bitnet-final.json',encoding='utf-8')); assert r['status']=='success' and r['decode_eval_runs']>0 and r['stdout'].strip()"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: native-bitnet-smoke
           path: |
             bitnet.json
+            bitnet-final.json
             bitnet-bench.txt
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4

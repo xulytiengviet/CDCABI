@@ -8,6 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 audit/check_contract.py
+      - run: python3 -m sdk_tests.esp_evidence && python3 -m sdk_tests.bitnet_evidence
   binary:
     strategy:
       fail-fast: false

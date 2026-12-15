@@ -18,3 +18,5 @@ Record registry project URLs, maintainer identity, test/provenance artifacts, cl
 ## D. Maintainer decision
 LTS support horizon (proposed 36 months), support matrix, contact, maintenance responsibility, incident and rollback procedure: [pending]
 Independent signoff, rights approval and official LTS approval must be recorded by authorized humans separately. The author/assistant cannot approve its own implementation as independent audit. Score >=90 each track plus all mandatory gates, same commit. No stable release before all pass.
+
+Technical artifacts are not evidence of reviewer identity or legal authority. Registry ownership must be confirmed by the authorized registry account holder and recorded with public project link after authorized publication. Until then, the project is a local-package candidate; no registry gates awarded.
