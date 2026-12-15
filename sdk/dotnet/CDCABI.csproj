@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><TargetFramework>net8.0</TargetFramework><PackageId>CDCABI.NET</PackageId><Version>0.3.0-rc.1</Version><Authors>Long Ngo</Authors><Description>CDCABI candidate native bindings, Windows x64</Description><Nullable>enable</Nullable></PropertyGroup>
-  <ItemGroup Condition="'$(NativePath)' != ''"><None Include="$(NativePath)" Pack="true" PackagePath="runtimes/win-x64/native/cdcabi_shared.dll" /></ItemGroup>
-  <Target Name="RequireNative" BeforeTargets="Pack"><Error Condition="!Exists('$(NativePath)')" Text="NativePath must reference built Windows x64 DLL"/></Target>
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><PackageId>CDCABI.NET</PackageId><Version>0.3.0-rc.1</Version><Authors>Long Ngo</Authors><Description>CDCABI candidate native bindings, Windows RID-specific</Description><Nullable>enable</Nullable><NativeRid Condition="'$(NativeRid)' == ''">win-x64</NativeRid></PropertyGroup>
+  <ItemGroup Condition="'$(NativePath)' != ''"><None Include="$(NativePath)" Pack="true" PackagePath="runtimes/$(NativeRid)/native/cdcabi_shared.dll" /></ItemGroup>
+  <Target Name="RequireNative" BeforeTargets="Pack"><Error Condition="!Exists('$(NativePath)')" Text="NativePath must reference built DLL for NativeRid"/></Target>
 </Project>
