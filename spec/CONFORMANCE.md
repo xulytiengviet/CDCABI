@@ -1,0 +1,6 @@
+# Conformance and evidence
+No benchmark claims until measured. Reference gates: exhaustive 27 symbol and 108 CRT round trips, all 243 packed byte states, invalid bytes/padding, dot oracle. Python tests additionally cover causal attention and recurrence. Converter integration requires exact pinned SHA and round-trip source, including mixed text and decomposed Unicode. No license bypass.
+
+Before declaring CDC-1.0 stable: freeze schema/ABI, independent implementation and cross-language vectors, fuzz malformed inputs, audit memory/overflow, test Linux/Windows/ARM/WASM/MCU separately; run CVNSS conversion with authorized oracle. For models compare Unicode BPE baseline vs structured tokenizer, matched corpus/splits and compute, separate ternary/mixer/JEPA ablations. Report tokens/byte, bits/byte, CER/WER, POS/NER F1, retrieval accuracy, effective rank, peak RAM, throughput, latency, energy and model bytes incl scales; disclose confidence intervals/seeds and rights. No trained checkpoints supplied.
+
+Four-image arithmetic correction: first Q dot K = .88, not .95. Raw illustrative scores need scaling if not already scaled. With stated weights .35,.12,.30,.15,.08 and stated V rows, weighted output is [.864,.232,.567,.133]. FFN 512→2048→512. Decoder-only model must mask future tokens. Use recomputed values for golden tests, never the illustrative diagram outputs.

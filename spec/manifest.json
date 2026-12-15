@@ -1,0 +1,32 @@
+{
+  "schema": "cdc-manifest/0.1",
+  "architecture": "CDC-1.0-draft",
+  "reference": "0.1.0",
+  "implemented": [
+    "b27",
+    "crt108",
+    "t5",
+    "dot_i8",
+    "source_retaining_oracle_adapter",
+    "python_neural_primitives"
+  ],
+  "planned": [
+    "syllable_registry",
+    "sparse_recovery",
+    "simd",
+    "native_bitnet",
+    "production_mixers",
+    "jepa_training",
+    "structured_decoder_runtime",
+    "wasm",
+    "esp32"
+  ],
+  "oracle": {
+    "version": "5.0.0-audit-safe",
+    "sha256": "8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708"
+  },
+  "profiles": [
+    "reference",
+    "ternary-proposed"
+  ]
+}
