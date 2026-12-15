@@ -18,6 +18,17 @@ int cdc_trit_dot_i8(const int8_t *x,const int8_t *w,size_t n,int32_t *out);
 /* Row-major T5, stride = ceil(cols/5). Exact INT32 accumulation. */
 int cdc_t5_dot_i8(const int8_t *x,const uint8_t *w,size_t len,size_t n,int32_t *out);
 int cdc_t5_matvec_i8(const int8_t *x,const uint8_t *w,size_t len,size_t rows,size_t cols,int32_t *out,size_t out_cap);
+/* Additive discovery API; legacy cdc_abi_version remains 0.1.0. */
+#define CDC_CAP_B27 UINT64_C(1)
+#define CDC_CAP_CRT108 UINT64_C(2)
+#define CDC_CAP_T5 UINT64_C(4)
+#define CDC_CAP_DOT_I8 UINT64_C(8)
+#define CDC_CAP_PACKED_MATVEC UINT64_C(16)
+#define CDC_CAP_DISCOVERY UINT64_C(32)
+uint32_t cdc_get_interface_version(void);
+uint64_t cdc_get_capabilities(void);
+int cdc_is_compatible(uint32_t minimum,uint64_t required);
+const char *cdc_get_backend(void);
 #ifdef __cplusplus
 }
 #endif

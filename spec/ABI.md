@@ -15,3 +15,6 @@ C statuses CDC_OK=0, CDC_INVALID=-1, CDC_CAPACITY=-2, CDC_RANGE=-3. cdc_abi_vers
 
 ## Additive packed kernels (reference 0.2)
 cdc_t5_dot_i8 and cdc_t5_matvec_i8 consume canonical CDC-T5 directly. Row stride ceil(cols/5); len exactly rows*stride; positive rows/cols for matvec. out_cap in int32 elements. Validate all rows before output. ABI version query remains 0.1 for original compatible contract; package version 0.2 identifies extension. No SIMD or upstream GGUF compatibility claim.
+
+## Discovery extension (0.3 SDK candidate)
+The legacy version function remains unchanged. The interface version 0x00000200 identifies the additive function set. Capability bits are stable within this candidate line; compatibility requires equal major, sufficient minor/patch, and required mask subset. Backend string is static immutable storage; no free. C and C++ SDK use C99 scalar reference. ABI 1.0 is not frozen. Cross-compiler binary compatibility and long-term symbol compatibility must be audited before LTS.

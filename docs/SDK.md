@@ -1,0 +1,6 @@
+# CDCABI SDK candidate 0.3.0
+Native: cmake -S . -B build; cmake --build build --config Release; ctest --test-dir build -C Release; cmake --install build --prefix install --config Release. Consumers: find_package(CDCABI 0.3.0 EXACT CONFIG REQUIRED); target_link_libraries(app PRIVATE CDCABI::core). C++ header cdcabi.hpp. Shared library cdcabi_shared.
+Python: python -m pip wheel . --no-deps -w dist; python -m pip install dist/cdcabi-*.whl (shell glob on POSIX). import cdcabi; cdcabi.dot([2,-3],[1,-1]) returns 5. CLI: cdc doctor; cdc pack 1,0,-1,1,0; cdc dot 8,2,5,1,3,7 1,-1,0,1,-1,1; cdc encode --oracle PATH "Việt Nam ở khu vực nào?" (requires Node and source checkout adapter).
+npm: bash runtime/wasm/build.sh; copy generated ES module as directed by workflow; npm pack packages/npm. Package name candidate only, private/no publish. JS fallback and WASM backend are separate and must match golden vectors. Browser import generated module locally; no network service required.
+ESP-IDF, .NET, Rust, Go, ONNX/GGUF, REST/MCP: see respective directories. No LLM inference certification from a dot-product test.
+Converter is supplied by authorized user, exact hash 8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708; do not bundle without permission. 5.0.0 audit-safe has 23 self-tests. Canonical CVSS is many-to-one; lossless IR preserves source.

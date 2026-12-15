@@ -1,0 +1,39 @@
+{
+  "schema": "cdc-golden/1",
+  "alphabet": "abcdefghijklmnopqrstuvwxyz ",
+  "t5": {
+    "trits": [
+      1,
+      0,
+      -1,
+      1,
+      0
+    ],
+    "bytes": [
+      196
+    ]
+  },
+  "dot": {
+    "x": [
+      8,
+      2,
+      5,
+      1,
+      3,
+      7
+    ],
+    "w": [
+      1,
+      -1,
+      0,
+      1,
+      -1,
+      1
+    ],
+    "result": 11
+  },
+  "cvnss": {
+    "source": "Việt Nam ở khu vực nào?",
+    "cvss": "Vidf Nam ov ku vuch naol?"
+  }
+}

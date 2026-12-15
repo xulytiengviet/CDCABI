@@ -84,3 +84,11 @@ int cdc_t5_matvec_i8(const int8_t *x,const uint8_t *w,size_t len,size_t rows,siz
     for(size_t i=0;i<rows;i++)out[i]=packed_dot(x,w+i*stride,cols);
     return CDC_OK;
 }
+
+uint32_t cdc_get_interface_version(void){return UINT32_C(0x00000200);}
+uint64_t cdc_get_capabilities(void){return CDC_CAP_B27|CDC_CAP_CRT108|CDC_CAP_T5|CDC_CAP_DOT_I8|CDC_CAP_PACKED_MATVEC|CDC_CAP_DISCOVERY;}
+int cdc_is_compatible(uint32_t minimum,uint64_t required){
+    uint32_t v=cdc_get_interface_version();
+    return (minimum>>16)==(v>>16)&&minimum<=v&&(required&~cdc_get_capabilities())==0;
+}
+const char *cdc_get_backend(void){return "scalar-c99";}
