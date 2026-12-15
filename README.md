@@ -1,5 +1,5 @@
 # CDCABI — CVNSS4.0 DeepTech Core ABI
-**Long Ngo** · CDC-1.0 draft / reference 0.2.0 · 2026-12-15
+**Long Ngo** · CDC-1.0 draft / reference 0.3.0-rc.1 (LTS candidate) · 2026-12-15
 
 Chuẩn kỹ thuật dự án cho biểu diễn tiếng Việt, Base27, số học tam phân và giao diện mô hình có thể thay thế. Không phải tiêu chuẩn ISO, không phải ISA phần cứng, không phải mô hình đã huấn luyện.
 
@@ -25,3 +25,6 @@ C/Python reference: B27, CRT108, T5 packing, signed INT8 dot with ternary weight
 ## 0.2.0 — target and benchmark profiles
 [Deployment spec](spec/DEPLOYMENT.md) · [CI](../../actions/workflows/targets.yml)
 Packed T5 native matvec, authored Vietnamese intent classifier benchmark, external BitNet native CLI adapter, Emscripten WASM and ESP-IDF ESP32-S3 build target. CI evidence and device tests are separate. Previous v0.1 Windows/Linux/macOS run [PASS](https://github.com/xulytiengviet/CDCABI/actions/runs/49486325189). No physical MCU test or upstream BitNet model execution claimed.
+
+## 0.3.0 / 1.0 LTS candidate branch
+See [SDK guide](docs/SDK.md), [audit rubric](audit/rubric.json), [LTS policy proposal](governance/LTS.md), [tensor/IR](spec/TENSOR-IR.md). This branch builds local packages; it does not publish to registries or claim LTS. All ten tracks need >=90/100 and no mandatory failures. Scores are derived from job results; missing evidence is not PASS.

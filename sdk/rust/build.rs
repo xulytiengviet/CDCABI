@@ -1,0 +1,1 @@
+fn main(){let path=std::env::var("CDC_LIB_DIR").expect("CDC_LIB_DIR must point to native static library directory");println!("cargo:rustc-link-search=native={path}");println!("cargo:rerun-if-env-changed=CDC_LIB_DIR");}

@@ -1,0 +1,1 @@
+Package staging via tools/stage_esp.py: copies canonical C source and header into a self-contained component directory. Add directory to EXTRA_COMPONENT_DIRS or project components; no registry publish. Build smoke firmware and verify UART "PASS" on physical ESP32-S3. Flash only on owned device. No physical performance certification yet.

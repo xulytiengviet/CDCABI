@@ -1,3 +1,13 @@
 build/
+consumer/
+installed/
+dist/
 __pycache__/
 *.pyc
+*.egg-info/
+node_modules/
+packages/npm/cdcabi.cjs
+packages/npm/cdc-browser.mjs
+sdk/rust/target/
+**/bin/
+**/obj/

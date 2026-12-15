@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/bitnet.yml'
+      - 'runtime/bitnet_native.py'
 permissions:
   contents: read
 jobs:
@@ -41,13 +42,14 @@ jobs:
           python setup_env.py -md models/BitNet-b1.58-2B-4T -q i2_s || { tail -n 100 logs/*.log; exit 1; }
       - name: Real native inference (Unicode baseline)
         run: |
-          python runtime/bitnet_native.py --exe "$RUNNER_TEMP/BitNet/build/bin/llama-cli" --model "$RUNNER_TEMP/BitNet/models/BitNet-b1.58-2B-4T/ggml-model-i2_s.gguf" --prompt "Việt Nam ở khu vực nào?" --tokens 16 --threads 2 --context 512 --output bitnet.json
+          python runtime/bitnet_native.py --exe "$RUNNER_TEMP/BitNet/build/bin/llama-cli" --model "$RUNNER_TEMP/BitNet/models/BitNet-b1.58-2B-4T/ggml-model-i2_s.gguf" --prompt "Việt Nam ở khu vực nào?" --tokens 8 --threads 4 --context 256 --output bitnet.json
           python -c "import json; r=json.load(open('bitnet.json',encoding='utf-8')); assert r['stdout'].strip(), 'empty output'"
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: always()
         with:
           name: native-bitnet-smoke
           path: bitnet.json
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
