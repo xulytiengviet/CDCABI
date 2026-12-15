@@ -1,4 +1,9 @@
 # Changelog
+## 0.3.0-rc.3 — synchronization candidate
+- Fix browser fixture allowlist and HTTP preflight, preserve numerical tests.
+- Align package prerelease versions, documentation and manifest; keep native ABI unchanged.
+- Enable supply-chain workflow on main, record RC2 corpus evidence and blockers.
+
 ## RC2 (candidate, not LTS)
 - Expanded numerical wrappers for WASM, Python, .NET, Rust, Go; browser family and wheel tests.
 - Projection CLI and ONNX roundtrip; local authenticated REST and MCP.

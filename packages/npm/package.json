@@ -1,6 +1,6 @@
 {
   "name": "@cdcabi/core",
-  "version": "0.3.0-rc.2",
+  "version": "0.3.0-rc.3",
   "private": true,
   "type": "module",
   "description": "CDCABI candidate JS/TypeScript and WASM SDK",

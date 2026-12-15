@@ -6,3 +6,11 @@ r=json.loads(Path("audit/rubric.json").read_text())
 assert len(r["tracks"])==10 and r["threshold"]==90
 assert all(sum(x["points"] for x in v)==100 for v in r["tracks"].values())
 print("Documentation presence / rubric schema PASS (not independent review)")
+
+m=json.loads(Path("spec/manifest.json").read_text());v=m["reference"];vs=m["version_namespaces"]
+assert v==vs["npm"]==vs["nuget"]==vs["cargo"]==vs["esp_idf"]
+assert json.loads(Path("packages/npm/package.json").read_text())["version"]==v
+for file,version in (("setup.py",vs["python"]),("packages/python/cdcabi/__init__.py",vs["python"]),("sdk/dotnet/CDCABI.csproj",v),("examples/dotnet/Smoke.csproj",v),("sdk/rust/Cargo.toml",v),("packages/esp-idf/idf_component.yml",v),("CMakeLists.txt",vs["cmake"])):
+    assert version in Path(file).read_text(),file
+assert Path("docs/AUDIT-STATUS.md").is_file()
+print("Version namespace synchronization PASS")

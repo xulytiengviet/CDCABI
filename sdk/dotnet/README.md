@@ -1,1 +1,2 @@
-Build and pack only after generating native Windows x64 DLL: dotnet pack -c Release -p:NativePath=ABSOLUTE_DLL. Local NuGet smoke uses .NET 8 Windows x64. Other RIDs and WinForms UI not certified. No publication or license grant.
+# CDCABI.NET RC3
+Build a native DLL for the target RID, then dotnet pack -c Release -p:NativePath=ABSOLUTE_DLL -p:NativeRid=win-x64 (or win-x86/win-arm64). The RC2 main CI tested console P/Invoke on all three RIDs. Packages currently contain one RID each; do not combine them under the same public package version. WinForms and multi-RID public package distribution are not certified. No publication or license grant.

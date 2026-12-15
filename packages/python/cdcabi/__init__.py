@@ -2,7 +2,7 @@
 import json, subprocess
 from pathlib import Path
 from . import _native
-__version__="0.3.0rc2"
+__version__="0.3.0rc3"
 ALPHABET="abcdefghijklmnopqrstuvwxyz "
 def _i8(values,lo=-128,hi=127):
     out=bytearray()

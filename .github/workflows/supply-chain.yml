@@ -2,7 +2,7 @@ name: CDC candidate supply chain
 on:
   workflow_dispatch:
   push:
-    branches: ['release/1.0-rc2']
+    branches: ['main', 'release/**']
 permissions:
   contents: read
 jobs:

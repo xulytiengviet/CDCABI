@@ -1,0 +1,12 @@
+# Audit evidence snapshot — 2026-12-15
+Status: NOT LTS. Evidence below is historical, not RC3 certification.
+RC2 main commit 42a593d321f7d8b571601642b759da44162a0c22:
+- https://github.com/xulytiengviet/CDCABI/actions/runs/49499258945 — native four-platform jobs, sanitizers, old Linux client, Rust/Go, REST/MCP, interop, console .NET x64/x86/ARM64, corpus job confirmed successful at snapshot; complete run still pending.
+- Browser fixture rejected underscore in wasm_vectors.mjs, causing HTTP module fetch failure. RC3 routes only explicit known files, verifies HTTP status/MIME and rejects unrelated files. Browser conformance remains pending.
+- https://github.com/xulytiengviet/CDCABI/actions/runs/49495475455 — RC2 branch candidate SBOM/provenance verification success; not full release supply chain.
+- https://github.com/xulytiengviet/CDCABI/actions/runs/49495287342 — real BitNet native inference timeout; no inference PASS.
+## External-source corpus measurements
+UD Vietnamese-VTB: 20,215 train tokens, 11,692 test tokens. Unicode accuracy 0.8229558672596647, macro F1 0.7049613815423716, vocab 3398, OOV 1506, test bytes 61980. CVNSS accuracy 0.8229558672596647, macro F1 0.704658733284998, vocab 3397, OOV 1504, test bytes 49188.
+Vcorplus first 1000 eligible held-out records: Unicode bytes 163900, projected CVSS bytes 136843, conversion time 0.162866261 s on this CI runner. Source-retaining metadata not counted. These are lexical baseline and representation metrics, not contextual NLP/LLM or independent human review. See corpus protocol and exact source commits in CORPUS-BENCHMARK.md.
+## Gates remaining
+Registry control and distribution rights, full multi-RID package and WinForms, physical ESP power/timing, BitNet inference, arbitrary model conversion, full remote services security, cross-platform SDK parity, independent audit, ABI freeze and LTS support approval. Do not credit partial evidence as full mandatory gate.

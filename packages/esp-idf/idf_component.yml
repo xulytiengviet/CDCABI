@@ -1,4 +1,4 @@
-version: "0.3.0"
+version: "0.3.0-rc.3"
 description: "CDCABI native scalar candidate"
 dependencies:
   idf: ">=5.4"

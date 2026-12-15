@@ -1,3 +1,2 @@
-Rust and Go are source bindings for dot only, not full SDK parity. Build static library in build/ first; CDC_LIB_DIR=$PWD/build cargo test --manifest-path sdk/rust/Cargo.toml; (cd sdk/go && go test ./...). No registry publication. Native .NET package Windows x64 only. All wrappers use the canonical C core for dot.
-
-RC2 extends .NET, Rust and Go to Base27, CRT, pack/unpack, dot/packed dot, matvec, tensor layout, and version/capabilities. Full distribution matrix, language oracle and independent review remain open; no registry publication.
+# CDCABI SDK RC3
+Rust, Go and .NET implement Base27, CRT108, T5 pack/unpack, dot, packed dot, matrix-vector, tensor layout and capability discovery. Rust/Go numerical tests on Linux and .NET console P/Invoke tests on Windows x86/x64/ARM64 passed in main run 49499258945 (RC2 commit 42a593d). Not a full language oracle or cross-platform distribution certification. Build native library first: CDC_LIB_DIR=$PWD/build cargo test --manifest-path sdk/rust/Cargo.toml; (cd sdk/go && go test ./...). No public registry publish. RC3 results must be tested independently.
