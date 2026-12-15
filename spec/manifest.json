@@ -1,7 +1,8 @@
 {
   "schema": "cdc-manifest/0.1",
   "architecture": "CDC-1.0-draft",
-  "reference": "0.2.0",
+  "reference": "0.3.0-rc.1",
+  "release": "blocked-until-audit",
   "implemented": [
     "b27",
     "crt108",
@@ -11,9 +12,17 @@
     "source_retaining_oracle_adapter",
     "python_neural_primitives",
     "authored_vi_intent_benchmark",
-    "external_bitnet_cli_adapter",
-    "wasm_build_target",
-    "esp32s3_build_target"
+    "native_discovery",
+    "cmake_sdk",
+    "python_wheel_source",
+    "npm_wasm_source",
+    "cli_subset",
+    "esp_component_source",
+    "dotnet_binding_subset",
+    "rust_go_dot_binding",
+    "onnx_projection",
+    "gguf_header",
+    "local_rest_mcp"
   ],
   "planned": [
     "syllable_registry",
@@ -24,7 +33,12 @@
     "jepa_training",
     "structured_decoder_runtime",
     "physical_esp32_validation",
-    "external_corpus_benchmark"
+    "external_corpus_benchmark",
+    "full_tensor_abi",
+    "full_sdk_parity",
+    "registry_publish",
+    "independent_audit",
+    "LTS_signoff"
   ],
   "oracle": {
     "version": "5.0.0-audit-safe",

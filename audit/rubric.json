@@ -1,0 +1,303 @@
+{
+  "schema": "cdc-audit/1",
+  "threshold": 90,
+  "policy": "Only successful named CI evidence earns points; all mandatory criteria must be success. External evidence has no CI producer until implemented and reviewed. No stable publish.",
+  "tracks": {
+    "native": [
+      {
+        "evidence": "native",
+        "points": 45,
+        "mandatory": true,
+        "description": "C/C++ tests and install consumer on Linux/macOS/Win32/x64"
+      },
+      {
+        "evidence": "sanitize",
+        "points": 20,
+        "mandatory": true,
+        "description": "ASan/UBSan native tests"
+      },
+      {
+        "evidence": "abi_compat",
+        "points": 15,
+        "mandatory": true,
+        "description": "old dynamic client on new Linux shared library"
+      },
+      {
+        "evidence": "docs",
+        "points": 10,
+        "mandatory": true,
+        "description": "SDK docs and manifest checks"
+      },
+      {
+        "evidence": "rights_review",
+        "points": 10,
+        "mandatory": true,
+        "description": "license, independent audit and support signoff"
+      }
+    ],
+    "npm": [
+      {
+        "evidence": "npm_wasm",
+        "points": 50,
+        "mandatory": true,
+        "description": "installed local tarball Node + TS checks"
+      },
+      {
+        "evidence": "browser",
+        "points": 20,
+        "mandatory": true,
+        "description": "actual Chromium local WASM"
+      },
+      {
+        "evidence": "docs",
+        "points": 10,
+        "mandatory": true,
+        "description": "docs checks"
+      },
+      {
+        "evidence": "npm_registry",
+        "points": 10,
+        "mandatory": true,
+        "description": "registry ownership/trusted publishing and clean registry install"
+      },
+      {
+        "evidence": "rights_review",
+        "points": 10,
+        "mandatory": true,
+        "description": "rights and independent review"
+      }
+    ],
+    "python": [
+      {
+        "evidence": "python",
+        "points": 60,
+        "mandatory": true,
+        "description": "wheel build and clean install + oracle parity across OS"
+      },
+      {
+        "evidence": "docs",
+        "points": 10,
+        "mandatory": true,
+        "description": "docs checks"
+      },
+      {
+        "evidence": "pypi_registry",
+        "points": 10,
+        "mandatory": true,
+        "description": "registry ownership and clean registry install"
+      },
+      {
+        "evidence": "python_coverage",
+        "points": 10,
+        "mandatory": true,
+        "description": "complete native SDK parity and supported wheel matrix"
+      },
+      {
+        "evidence": "rights_review",
+        "points": 10,
+        "mandatory": true,
+        "description": "rights and independent review"
+      }
+    ],
+    "wasm": [
+      {
+        "evidence": "npm_wasm",
+        "points": 40,
+        "mandatory": true,
+        "description": "Node WASM numerical parity"
+      },
+      {
+        "evidence": "browser",
+        "points": 30,
+        "mandatory": true,
+        "description": "Chromium offline-network smoke"
+      },
+      {
+        "evidence": "docs",
+        "points": 10,
+        "mandatory": true,
+        "description": "docs checks"
+      },
+      {
+        "evidence": "wasm_coverage",
+        "points": 10,
+        "mandatory": true,
+        "description": "all advertised exports, browser families, fuzz and memory"
+      },
+      {
+        "evidence": "rights_review",
+        "points": 10,
+        "mandatory": true,
+        "description": "rights and independent review"
+      }
+    ],
+    "cli": [
+      {
+        "evidence": "python",
+        "points": 45,
+        "mandatory": true,
+        "description": "installed CLI smoke + native tests"
+      },
+      {
+        "evidence": "docs",
+        "points": 10,
+        "mandatory": true,
+        "description": "docs checks"
+      },
+      {
+        "evidence": "cli_full",
+        "points": 35,
+        "mandatory": true,
+        "description": "full benchmark/audit/inspect/validate model command coverage"
+      },
+      {
+        "evidence": "rights_review",
+        "points": 10,
+        "mandatory": true,
+        "description": "rights and independent review"
+      }
+    ],
+    "esp_idf": [
+      {
+        "evidence": "esp",
+        "points": 45,
+        "mandatory": true,
+        "description": "self-contained component build"
+      },
+      {
+        "evidence": "native",
+        "points": 10,
+        "mandatory": true,
+        "description": "same scalar kernel tests"
+      },
+      {
+        "evidence": "docs",
+        "points": 10,
+        "mandatory": true,
+        "description": "docs checks"
+      },
+      {
+        "evidence": "esp_hardware",
+        "points": 25,
+        "mandatory": true,
+        "description": "physical device UART, RAM/energy/timing"
+      },
+      {
+        "evidence": "rights_review",
+        "points": 10,
+        "mandatory": true,
+        "description": "rights and independent review"
+      }
+    ],
+    "dotnet": [
+      {
+        "evidence": "dotnet",
+        "points": 55,
+        "mandatory": true,
+        "description": "local NuGet installed Windows x64 P/Invoke test"
+      },
+      {
+        "evidence": "docs",
+        "points": 10,
+        "mandatory": true,
+        "description": "docs checks"
+      },
+      {
+        "evidence": "dotnet_matrix",
+        "points": 25,
+        "mandatory": true,
+        "description": "x86/ARM64 WinForms and full API parity"
+      },
+      {
+        "evidence": "rights_review",
+        "points": 10,
+        "mandatory": true,
+        "description": "rights and independent review"
+      }
+    ],
+    "onnx_gguf": [
+      {
+        "evidence": "interop",
+        "points": 40,
+        "mandatory": true,
+        "description": "ONNX integer projection and bounded GGUF header smoke"
+      },
+      {
+        "evidence": "docs",
+        "points": 10,
+        "mandatory": true,
+        "description": "docs checks"
+      },
+      {
+        "evidence": "bitnet_real",
+        "points": 15,
+        "mandatory": true,
+        "description": "verified real BitNet native inference"
+      },
+      {
+        "evidence": "model_full",
+        "points": 25,
+        "mandatory": true,
+        "description": "full model format semantic conversion and roundtrip"
+      },
+      {
+        "evidence": "rights_review",
+        "points": 10,
+        "mandatory": true,
+        "description": "rights and independent review"
+      }
+    ],
+    "rest_mcp": [
+      {
+        "evidence": "services",
+        "points": 45,
+        "mandatory": true,
+        "description": "actual REST HTTP and MCP stdio call tests"
+      },
+      {
+        "evidence": "docs",
+        "points": 10,
+        "mandatory": true,
+        "description": "docs checks"
+      },
+      {
+        "evidence": "services_full",
+        "points": 35,
+        "mandatory": true,
+        "description": "versioned API, auth/limits/security integration and full tools"
+      },
+      {
+        "evidence": "rights_review",
+        "points": 10,
+        "mandatory": true,
+        "description": "rights and independent review"
+      }
+    ],
+    "rust_go": [
+      {
+        "evidence": "rust_go",
+        "points": 45,
+        "mandatory": true,
+        "description": "Rust and Go native dot smoke"
+      },
+      {
+        "evidence": "docs",
+        "points": 10,
+        "mandatory": true,
+        "description": "docs checks"
+      },
+      {
+        "evidence": "rust_go_full",
+        "points": 35,
+        "mandatory": true,
+        "description": "full API and clean distribution matrix"
+      },
+      {
+        "evidence": "rights_review",
+        "points": 10,
+        "mandatory": true,
+        "description": "rights and independent review"
+      }
+    ]
+  }
+}
