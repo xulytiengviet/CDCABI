@@ -1,0 +1,28 @@
+{
+  "schema": "cdcabi-consumer-integration/1",
+  "consumer": "VCorNLP Agent SDK",
+  "author": "Long Ngo",
+  "date": "2026-12-16",
+  "consumer_version": "0.5.0",
+  "consumer_repo": "https://github.com/xulytiengviet/vcornlp",
+  "consumer_commit": "83c314005e0d0ca1c060fc8dd30c58678dd6296a",
+  "consumer_wire_abi": "1.0.0",
+  "consumer_wire_sha256": "4422069e18a998b3e0523ba2e9fb2b99ccba95262acce4ee351e048de5fd111c",
+  "required_cdcabi_revision": "443f33981627ffd95cd4675f78af923c38a363af",
+  "legacy": 256,
+  "interface": 512,
+  "capabilities": 127,
+  "exports": 17,
+  "header_sha256": "624f18dfda492524c65586110523b5916cb099b23a1ebf883830749035caf0c1",
+  "contract_sha256": "e4f8f45595e35aebbdb5ee2f585c604d225222057f1be20db9e2fe71269a4efc",
+  "evidence": {
+    "native_c_tests": 3,
+    "verified_native_exports": 17,
+    "parity_cases": 829,
+    "consumer_tests": 35,
+    "all_passed": true,
+    "environment": "Debian 13 x86_64; Python 3.12; GCC 14; Node 24"
+  },
+  "site": "https://vcornlp-cdcabi-agent-sdk.kimphatngogia.chatgpt.site",
+  "status": "Consumer wire ABI frozen; upstream native ABI remains candidate, not LTS. No new distribution license, registry approval or independent audit granted."
+}

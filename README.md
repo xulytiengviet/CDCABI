@@ -36,3 +36,7 @@ See [SDK guide](docs/SDK.md), [audit rubric](audit/rubric.json), [LTS policy pro
 
 ## LTS freeze and acceptance dossier
 [ABI contract](spec/abi-contract.json) · [Independent review and rights signoff](governance/LTS-SIGNOFF.md) · [Physical ESP evidence](docs/ESP-HARDWARE.md). Candidate technical tests do not grant independent approval.
+
+
+## VCorNLP Agent SDK consumer
+[Integration and scope](docs/VCORNLP-AGENT.md) · [Locked integration manifest](integrations/vcornlp-agent-abi.json) · [VCorNLP 0.5.0](https://github.com/xulytiengviet/vcornlp/tree/83c314005e0d0ca1c060fc8dd30c58678dd6296a). Consumer Wire ABI v1 is frozen; upstream CDCABI candidate and LTS/rights gates remain unchanged.
